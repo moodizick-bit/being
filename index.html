@@ -65,6 +65,10 @@ svg{width:1.15em;height:1.15em;flex:none}
 .nav-links{display:flex;gap:4px;margin-inline:auto}
 .nav-links a{text-decoration:none;color:var(--muted);font-size:.98rem;font-weight:500;padding:7px 14px;border-radius:999px;transition:.2s}
 .nav-links a:hover{color:var(--cream);background:rgba(245,200,107,.08)}
+.lang-switch{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.9rem;font-weight:600;
+  padding:7px 14px;border-radius:999px;border:1px solid var(--hair);color:var(--gold2);background:rgba(245,200,107,.06);transition:.2s;white-space:nowrap}
+.lang-switch:hover{border-color:rgba(245,200,107,.5);background:rgba(245,200,107,.14);color:var(--gold3)}
+.lang-switch svg{width:1em;height:1em}
 .btn-back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:.95rem;font-weight:600;
   padding:8px 16px;border-radius:999px;border:1px solid var(--hair);color:var(--cream);background:rgba(255,248,235,.04);transition:.2s;white-space:nowrap}
 .btn-back:hover{border-color:rgba(245,200,107,.45);background:rgba(245,200,107,.10)}
@@ -193,6 +197,7 @@ footer a:hover{text-decoration:underline}
   body{font-size:1.05rem}
   .nav-in{padding:10px 16px;gap:12px}
   .btn-back{padding:7px 12px;font-size:.82rem}
+  .lang-switch{padding:6px 11px;font-size:.8rem}
   .hero-in{padding:48px 18px 44px}
   main{padding:0 16px 28px}
   .bento{gap:14px}
@@ -221,6 +226,7 @@ footer a:hover{text-decoration:underline}
       <a href="#links">קישורים רשמיים</a>
       <a href="#vision">החזון שלנו</a>
     </nav>
+    <a class="lang-switch" href="./en/" hreflang="en" lang="en" aria-label="English version"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span>English</span></a>
     <a class="btn-back" href="https://being-now.com/" aria-label="חזרה לאתר BEING NOW"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span>חזרה לאתר BEING NOW</span></a>
   </div>
 </header>
