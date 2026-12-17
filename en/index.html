@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEING | The Journey into Being</title>
+<meta name="description" content="BEING is a community project born from a simple idea: living with presence, awareness, and connection to this moment.">
+<meta name="theme-color" content="#070606">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="BEING NOW">
+<meta property="og:title" content="BEING | The Journey into Being">
+<meta property="og:description" content="BEING is a community project born from a simple idea: living with presence, awareness, and connection to this moment.">
+<meta property="og:image" content="https://gateway.pinata.cloud/ipfs/Qmey395ikFnWc8JnEevqkAHVHPt7ZeqyLCHcizcbpE232q">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BEING | The Journey into Being">
+<meta name="twitter:description" content="Being is a new way of life.">
+<meta name="twitter:image" content="https://gateway.pinata.cloud/ipfs/Qmey395ikFnWc8JnEevqkAHVHPt7ZeqyLCHcizcbpE232q">
+<link rel="icon" href="../being-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Heebo:wght@300;400;500;700;800&display=swap">
+<style>
+:root{
+  --bg0:#070606; --bg1:#130e0a;
+  --gold:#e6a94c; --gold2:#f5c86b; --gold3:#fff1cf;
+  --cream:#f7f1e6; --muted:#b9ad9c; --dim:#8f8476;
+  --glass:rgba(255,248,235,0.035); --hair:rgba(245,200,107,0.16);
+  --radius:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--cream); background:var(--bg0);
+  font-family:"Assistant","Heebo","Segoe UI","Arial Hebrew",Arial,sans-serif;
+  font-weight:400; font-size:1.125rem; line-height:1.75;
+  overflow-x:hidden;
+}
+a{color:inherit}
+svg{width:1.15em;height:1.15em;flex:none}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- ambient background ---------- */
+.ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% -5%, rgba(245,200,107,.22), transparent 65%),
+    radial-gradient(ellipse 40% 35% at 8% 35%, rgba(230,169,76,.09), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 95% 60%, rgba(200,130,60,.08), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 105%, rgba(230,169,76,.10), transparent 70%),
+    linear-gradient(180deg,var(--bg1),var(--bg0) 45%,#0b0806);
+}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- top nav ---------- */
+.nav{position:sticky;top:0;z-index:50;
+  background:rgba(10,8,6,.55);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid var(--hair);}
+.nav-in{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.14em;font-size:1.05rem}
+.brand img{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px rgba(245,200,107,.45),0 0 18px rgba(230,169,76,.35)}
+.brand span{background:linear-gradient(180deg,var(--gold3),var(--gold2) 55%,#c98a34);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:4px;margin-inline:auto}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.98rem;font-weight:500;padding:7px 14px;border-radius:999px;transition:.2s}
+.nav-links a:hover{color:var(--cream);background:rgba(245,200,107,.08)}
+.lang-switch{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.9rem;font-weight:600;
+  padding:7px 14px;border-radius:999px;border:1px solid var(--hair);color:var(--gold2);background:rgba(245,200,107,.06);transition:.2s;white-space:nowrap}
+.lang-switch:hover{border-color:rgba(245,200,107,.5);background:rgba(245,200,107,.14);color:var(--gold3)}
+.lang-switch svg{width:1em;height:1em}
+.btn-back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:.95rem;font-weight:600;
+  padding:8px 16px;border-radius:999px;border:1px solid var(--hair);color:var(--cream);background:rgba(255,248,235,.04);transition:.2s;white-space:nowrap}
+.btn-back:hover{border-color:rgba(245,200,107,.45);background:rgba(245,200,107,.10)}
+.btn-back svg{transform:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.fol{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(900px,140vw);height:auto;z-index:-1;pointer-events:none;
+  opacity:.16;filter:drop-shadow(0 0 30px rgba(245,200,107,.45))}
+.hero-in{max-width:1080px;margin:0 auto;padding:72px 24px 64px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.coin{position:relative;width:clamp(190px,26vw,290px);aspect-ratio:1;margin-bottom:34px}
+.coin::before{content:"";position:absolute;inset:-28%;border-radius:50%;
+  background:radial-gradient(circle, rgba(245,200,107,.38) 0%, rgba(230,169,76,.14) 40%, transparent 70%);filter:blur(6px);z-index:-1}
+.coin::after{content:"";position:absolute;left:12%;right:12%;bottom:-26px;height:26px;border-radius:50%;
+  background:radial-gradient(ellipse, rgba(0,0,0,.75), transparent 70%);filter:blur(4px);z-index:-1}
+.coin img{width:100%;height:100%;border-radius:50%;display:block;
+  box-shadow:0 0 0 1px rgba(255,236,190,.25), 0 0 60px rgba(230,169,76,.35), 0 30px 70px rgba(0,0,0,.65);
+  animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.coin img{animation:none}html{scroll-behavior:auto}}
+h1{margin:0 0 14px;font-weight:800;font-size:clamp(2.3rem,6.4vw,4.4rem);line-height:1.12;letter-spacing:-.01em;
+  background:linear-gradient(100deg,#b97a2c 0%,#f5c86b 22%,#fff4d6 42%,#f0bd5c 58%,#c98a34 80%,#f7d98a 100%);
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 24px rgba(230,169,76,.22))}
+.slogan{margin:0 0 34px;font-size:clamp(1.2rem,2.6vw,1.6rem);font-weight:300;color:#e9dcc6;letter-spacing:.01em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:inherit;font-weight:700;font-size:1.02rem;
+  padding:13px 26px;border-radius:999px;transition:transform .2s, box-shadow .2s, background .2s, border-color .2s;cursor:pointer;border:1px solid transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{color:#1a1108;background:linear-gradient(180deg,#ffe3a3,#f2bf5e 55%,#d99a3e);
+  box-shadow:0 10px 30px rgba(230,169,76,.28), inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-gold:hover{box-shadow:0 14px 40px rgba(230,169,76,.42), inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-glass{color:var(--cream);background:rgba(255,248,235,.05);border-color:rgba(245,200,107,.30);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn-glass:hover{background:rgba(245,200,107,.12);border-color:rgba(245,200,107,.55)}
+.copy-pill{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:7px 7px 7px 8px;padding-inline:8px 16px;border-radius:999px;
+  background:rgba(0,0,0,.35);border:1px solid var(--hair);color:var(--muted);font-size:.92rem}
+.copy-pill .lbl{white-space:nowrap}
+.copy-pill code{font-family:ui-monospace,"Cascadia Code","Liberation Mono",Menlo,Consolas,monospace;color:var(--gold2);font-size:.9rem;
+  direction:ltr;unicode-bidi:isolate;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46ch}
+.copy-mini{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--hair);
+  background:rgba(245,200,107,.08);color:var(--gold2);cursor:pointer;transition:.2s;flex:none}
+.copy-mini:hover{background:rgba(245,200,107,.22)}
+
+/* ---------- layout / bento ---------- */
+main{max-width:1080px;margin:0 auto;padding:0 24px 40px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.card{position:relative;background:var(--glass);border:1px solid var(--hair);border-radius:var(--radius);
+  padding:clamp(24px,3.2vw,40px);overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,248,235,.04) inset, 0 20px 50px rgba(0,0,0,.28);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:border-color .3s, box-shadow .3s, transform .3s}
+.card:hover{border-color:rgba(245,200,107,.34);box-shadow:0 1px 0 rgba(255,248,235,.05) inset, 0 24px 60px rgba(0,0,0,.35), 0 0 50px rgba(230,169,76,.07)}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,200,107,.35),transparent)}
+.about{grid-column:span 7}
+.vision{grid-column:span 5;display:flex;flex-direction:column;
+  background:linear-gradient(160deg, rgba(245,200,107,.09), rgba(255,248,235,.02) 60%)}
+.token{grid-column:span 12}
+.links-sec{grid-column:span 12}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;letter-spacing:.18em;color:var(--gold);margin-bottom:10px}
+.kicker::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+h2{margin:0 0 18px;font-weight:800;font-size:clamp(1.6rem,3vw,2.15rem);line-height:1.2;color:var(--cream);letter-spacing:-.005em}
+h2 .g{background:linear-gradient(180deg,var(--gold3),var(--gold2) 60%,#d49a43);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0 0 14px;color:#e6dccb}
+p:last-child{margin-bottom:0}
+.about p{font-size:1.12rem}
+.vision p{color:#efe4d2}
+.vision-quote{margin-top:auto;padding-top:26px;font-size:clamp(1.35rem,2.4vw,1.7rem);font-weight:700;line-height:1.35;
+  background:linear-gradient(90deg,#fff1cf,#f5c86b 50%,#e6a94c);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* token */
+.token-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 16px}
+.stat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 22px;border-radius:999px;
+  background:rgba(0,0,0,.28);border:1px solid var(--hair)}
+.stat .k{color:var(--muted);font-size:1rem}
+.stat .v{font-weight:800;font-size:1.15rem;letter-spacing:.06em;direction:ltr;unicode-bidi:isolate;
+  background:linear-gradient(180deg,var(--gold3),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.addr-label{color:var(--muted);margin:6px 2px 10px;font-size:1rem}
+.addr-bar{display:flex;align-items:center;gap:14px;padding:12px 12px 12px 22px;padding-inline:22px 12px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.28));border:1px solid rgba(245,200,107,.24);
+  box-shadow:inset 0 1px 0 rgba(255,248,235,.04)}
+.addr-bar code{flex:1;min-width:0;direction:ltr;unicode-bidi:isolate;text-align:left;word-break:break-all;
+  font-family:ui-monospace,"Cascadia Code","Liberation Mono",Menlo,Consolas,monospace;font-size:clamp(.92rem,1.6vw,1.15rem);color:var(--gold2);letter-spacing:.02em}
+.btn-copy{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;white-space:nowrap;
+  padding:11px 20px;border-radius:14px;color:#1a1108;border:0;
+  background:linear-gradient(180deg,#ffe3a3,#f2bf5e 55%,#d99a3e);box-shadow:0 6px 20px rgba(230,169,76,.25), inset 0 1px 0 rgba(255,255,255,.5);transition:.2s}
+.btn-copy:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-copy.ok{background:linear-gradient(180deg,#f7f1e6,#e8dcc6)}
+
+/* links */
+.link-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+.lcard{position:relative;display:flex;flex-direction:column;gap:14px;text-decoration:none;padding:24px;
+  border-radius:20px;background:rgba(0,0,0,.26);border:1px solid var(--hair);transition:.25s;min-height:180px}
+.lcard:hover{transform:translateY(-3px);border-color:rgba(245,200,107,.5);background:rgba(245,200,107,.06);
+  box-shadow:0 18px 40px rgba(0,0,0,.35), 0 0 40px rgba(230,169,76,.10)}
+.lcard .top{display:flex;align-items:center;justify-content:space-between}
+.lcard .ico{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;
+  color:var(--gold2);background:linear-gradient(180deg,rgba(245,200,107,.16),rgba(245,200,107,.05));border:1px solid var(--hair)}
+.lcard .ico svg{width:22px;height:22px}
+.lcard .ext{color:var(--dim);width:20px;height:20px;transition:.25s}
+.lcard:hover .ext{color:var(--gold2);transform:translate(-2px,-2px)}
+.lcard .t{font-weight:700;font-size:1.15rem;color:var(--cream);margin-top:auto}
+.lcard .d{font-size:.92rem;color:var(--muted);direction:ltr;unicode-bidi:isolate;text-align:left}
+
+/* disclaimer + footer */
+.notice{margin-top:20px;display:flex;gap:18px;align-items:flex-start;padding:24px 28px;border-radius:20px;
+  background:rgba(255,248,235,.02);border:1px solid rgba(245,200,107,.10)}
+.notice .mark{flex:none;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--gold);border:1px solid var(--hair);background:rgba(245,200,107,.06)}
+.notice h2{font-size:1.1rem;margin:0 0 6px;color:var(--muted);font-weight:700}
+.notice p{font-size:.98rem;color:var(--dim);line-height:1.7}
+footer{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:34px 4px 10px;color:var(--dim);font-size:.95rem}
+footer .fb{display:flex;align-items:center;gap:10px;letter-spacing:.12em;font-weight:700;color:var(--muted)}
+footer .fb img{width:28px;height:28px;border-radius:50%}
+footer a{color:var(--gold2);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .about,.vision{grid-column:span 12}
+  .nav-links{display:none}
+  .brand{margin-inline-end:auto}
+}
+@media (max-width:640px){
+  body{font-size:1.05rem}
+  .nav-in{padding:10px 16px;gap:12px}
+  .btn-back{padding:7px 12px;font-size:.82rem}
+  .lang-switch{padding:6px 11px;font-size:.8rem}
+  .hero-in{padding:48px 18px 44px}
+  main{padding:0 16px 28px}
+  .bento{gap:14px}
+  .stats{grid-template-columns:1fr;gap:10px}
+  .link-grid{grid-template-columns:1fr}
+  .lcard{min-height:0}
+  .addr-bar{flex-direction:column;align-items:stretch;padding:16px}
+  .addr-bar code{text-align:center}
+  .btn-copy{justify-content:center}
+  .copy-pill code{max-width:22ch}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .notice{flex-direction:column;gap:12px}
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="BEING"><img src="../being-logo.png" alt="" width="36" height="36" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://gateway.pinata.cloud/ipfs/Qmey395ikFnWc8JnEevqkAHVHPt7ZeqyLCHcizcbpE232q';}"><span>BEING</span></a>
+    <nav class="nav-links" aria-label="Page navigation">
+      <a href="#about">What is BEING?</a>
+      <a href="#token">The BEING Token</a>
+      <a href="#links">Official Links</a>
+      <a href="#vision">Our Vision</a>
+    </nav>
+    <a class="lang-switch" href="../" hreflang="he" lang="he" aria-label="גרסה בעברית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span>עברית</span></a>
+    <a class="btn-back" href="https://being-now.com/" aria-label="Back to BEING NOW"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span>Back to BEING NOW</span></a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="fol" viewBox="0 0 600 600" aria-hidden="true">
+    <defs>
+      <radialGradient id="fg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f5c86b"/><stop offset="70%" stop-color="#e6a94c" stop-opacity=".7"/><stop offset="100%" stop-color="#e6a94c" stop-opacity="0"/></radialGradient>
+      <mask id="fm"><circle cx="300" cy="300" r="300" fill="url(#fg)"/></mask>
+    </defs>
+    <g mask="url(#fm)" fill="none" stroke="#f5c86b" stroke-width="1.1"><circle cx="300.0" cy="300.0" r="60"/><circle cx="360.0" cy="300.0" r="60"/><circle cx="330.0" cy="352.0" r="60"/><circle cx="270.0" cy="352.0" r="60"/><circle cx="240.0" cy="300.0" r="60"/><circle cx="270.0" cy="248.0" r="60"/><circle cx="330.0" cy="248.0" r="60"/><circle cx="420.0" cy="300.0" r="60"/><circle cx="390.0" cy="352.0" r="60"/><circle cx="360.0" cy="403.9" r="60"/><circle cx="300.0" cy="403.9" r="60"/><circle cx="240.0" cy="403.9" r="60"/><circle cx="210.0" cy="352.0" r="60"/><circle cx="180.0" cy="300.0" r="60"/><circle cx="210.0" cy="248.0" r="60"/><circle cx="240.0" cy="196.1" r="60"/><circle cx="300.0" cy="196.1" r="60"/><circle cx="360.0" cy="196.1" r="60"/><circle cx="390.0" cy="248.0" r="60"/><circle cx="300" cy="300" r="180"/><circle cx="300" cy="300" r="186"/></g>
+  </svg>
+
+  <div class="hero-in">
+    <div class="coin">
+      <img src="../being-logo.png" alt="BEING logo" width="290" height="290"
+           onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://gateway.pinata.cloud/ipfs/Qmey395ikFnWc8JnEevqkAHVHPt7ZeqyLCHcizcbpE232q';}">
+    </div>
+    <h1>BEING | The Journey into Being</h1>
+    <p class="slogan">Being is a new way of life.</p>
+
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="https://solscan.io/token/3xcWqyE7S6LApMyNxu2mN8enysVVrHv7mjnzpJqTSD3b" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg><span>View Token on Blockchain</span></a>
+      <a class="btn btn-glass" href="https://dexscreener.com/solana/5f6adguf38avb8xr2r8qigrentvzpvfbb7p8zxzy1vyy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M6 15l4-5 4 3 4-7"/><circle cx="6" cy="15" r="1.2"/><circle cx="18" cy="6" r="1.2"/></svg><span>View Trading</span></a>
+    </div>
+
+    <div class="copy-pill">
+      <span class="lbl">Official Token Address:</span>
+      <code id="hero-address">3xcWqyE7S6LApMyNxu2mN8enysVVrHv7mjnzpJqTSD3b</code>
+      <button type="button" class="copy-mini" data-copy="hero-address" aria-label="Copy Address" title="Copy Address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="bento">
+
+    <section class="card about" id="about">
+      <h2><span class="g">What is BEING?</span></h2>
+      <p>BEING is a community project born from a simple idea: living with presence, awareness, and connection to this moment.</p>
+      <p>In a world full of noise, pressure, and endless rushing, BEING invites people to pause for a moment, observe, and choose how they want to live.</p>
+      <p>Our goal is to build a community around awareness, hope, personal growth, and human connection.</p>
+    </section>
+
+    <section class="card vision" id="vision">
+      <h2><span class="g">Our Vision</span></h2>
+      <p>We believe technology can serve life, not only money.</p>
+      <p>BEING is an invitation to join a journey of awareness, presence, and hope.</p>
+      <p class="vision-quote">BEING — To be, here and now.</p>
+    </section>
+
+    <section class="card token" id="token">
+      <div class="token-head">
+        <h2><span class="g">The BEING Token</span></h2>
+      </div>
+      <p>BEING is a digital token created on the Solana network as part of the vision to build a community around the idea of Being.</p>
+      <div class="stats">
+        <div class="stat"><span class="k">Token Name:</span> <span class="v">BEING</span></div>
+        <div class="stat"><span class="k">Symbol:</span> <span class="v">BEING</span></div>
+        <div class="stat"><span class="k">Network:</span> <span class="v">Solana</span></div>
+      </div>
+      <p class="addr-label">Official Token Address:</p>
+      <div class="addr-bar">
+        <code id="token-address">3xcWqyE7S6LApMyNxu2mN8enysVVrHv7mjnzpJqTSD3b</code>
+        <button type="button" class="btn-copy" data-copy="token-address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy Address</span></button>
+      </div>
+    </section>
+
+    <section class="card links-sec" id="links">
+      <h2><span class="g">Official Links</span></h2>
+      <div class="link-grid">
+        <a class="lcard" href="https://solscan.io/token/3xcWqyE7S6LApMyNxu2mN8enysVVrHv7mjnzpJqTSD3b" target="_blank" rel="noopener noreferrer">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg></span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></div>
+          <span class="t">View Token on Blockchain</span>
+          <span class="d">solscan.io</span>
+        </a>
+        <a class="lcard" href="https://dexscreener.com/solana/5f6adguf38avb8xr2r8qigrentvzpvfbb7p8zxzy1vyy" target="_blank" rel="noopener noreferrer">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M6 15l4-5 4 3 4-7"/><circle cx="6" cy="15" r="1.2"/><circle cx="18" cy="6" r="1.2"/></svg></span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></div>
+          <span class="t">View Trading</span>
+          <span class="d">dexscreener.com</span>
+        </a>
+        <a class="lcard" href="https://gateway.pinata.cloud/ipfs/Qmey395ikFnWc8JnEevqkAHVHPt7ZeqyLCHcizcbpE232q" target="_blank" rel="noopener noreferrer">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3.5v17M3.5 12h17"/></svg></span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></div>
+          <span class="t">Official BEING Logo</span>
+          <span class="d">gateway.pinata.cloud</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <aside class="notice" id="disclaimer">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span>
+    <div>
+      <h2>Disclaimer</h2>
+      <p>BEING is a community project in its early stages of development. The token does not promise profits or returns. Trading digital currencies involves significant risk, including the complete loss of funds.</p>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="fb"><img src="../being-logo.png" alt="" width="28" height="28" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://gateway.pinata.cloud/ipfs/Qmey395ikFnWc8JnEevqkAHVHPt7ZeqyLCHcizcbpE232q';}">BEING</div>
+    <a href="https://being-now.com/">Back to BEING NOW</a>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function fallback(text){
+    var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  function flash(btn, ok){
+    var label = btn.querySelector('span');
+    var origHTML = btn.innerHTML, origTitle = btn.getAttribute('title');
+    if (label) { label.textContent = ok ? 'Address Copied ✓' : 'Copy failed'; btn.classList.add('ok'); }
+    else { btn.innerHTML = ok ? CHECK : COPY; btn.setAttribute('title', ok ? 'Address Copied ✓' : 'Copy failed'); }
+    setTimeout(function(){ btn.innerHTML = origHTML; btn.classList.remove('ok'); if (origTitle) btn.setAttribute('title', origTitle); }, 2000);
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = document.getElementById(btn.dataset.copy).textContent.trim();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function(){ flash(btn, true); }, function(){ flash(btn, fallback(text)); });
+      } else { flash(btn, fallback(text)); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
